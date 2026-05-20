@@ -1,0 +1,259 @@
+body {
+    background-color: #f0f2f5;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ─── Sidebar ─────────────────────────────────────────────── */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: #003087;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 20px;
+    z-index: 1050;
+    transition: transform 0.28s ease;
+}
+
+/* Barre de scroll discrète dans la sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.45);
+}
+.sidebar .logo {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 0 30px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 10px;
+}
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin: 2px 10px;
+    font-size: 14px;
+    text-decoration: none;
+    display: block;
+}
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+.sidebar .nav-link i {
+    margin-right: 8px;
+    width: 18px;
+}
+.sidebar .section-title {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px;
+    padding: 15px 20px 5px 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Bouton fermer sidebar (mobile uniquement) */
+.sidebar-close-btn {
+    display: none;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Overlay sombre quand sidebar ouverte sur mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1040;
+}
+
+/* ─── Main layout ─────────────────────────────────────────── */
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+    min-height: calc(100vh - 57px);
+}
+.navbar-top {
+    background: white;
+    padding: 12px 30px;
+    margin-left: 240px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.user-badge {
+    background: #003087;
+    color: white;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 13px;
+}
+
+/* Hamburger button (masqué sur desktop) */
+.hamburger-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #003087;
+    cursor: pointer;
+    padding: 0 8px 0 0;
+    line-height: 1;
+}
+
+/* ─── Login ───────────────────────────────────────────────── */
+.login-container {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+}
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+.btn-geodis {
+    background-color: #003087;
+    color: white;
+}
+.btn-geodis:hover {
+    background-color: #002060;
+    color: white;
+}
+.logo-title {
+    color: #003087;
+    font-weight: 700;
+}
+
+/* Cards interactions */
+.hover-card {
+    transition: box-shadow 0.2s;
+    border-radius: 12px;
+    border: 1px solid #e8ecf0;
+}
+.hover-card:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ─── Barre de filtre ─────────────────────────────────────── */
+.filter-bar .form-select,
+.filter-bar .form-control {
+    font-size: 13px;
+}
+
+/* ─── Responsive (tablette / mobile ≤ 768px) ──────────────── */
+@media (max-width: 768px) {
+
+    /* Sidebar cachée par défaut, slide-in quand .open */
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .sidebar-close-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .sidebar-overlay.open {
+        display: block;
+    }
+
+    /* Contenu prend toute la largeur */
+    .main-content {
+        margin-left: 0;
+        padding: 16px 12px;
+    }
+    .navbar-top {
+        margin-left: 0;
+        padding: 10px 14px;
+    }
+
+    /* Afficher hamburger */
+    .hamburger-btn {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* Réduire badge user sur mobile */
+    .user-badge {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    /* Tables : scroll horizontal */
+    .table-responsive-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Cards dashboard : 2 colonnes sur mobile */
+    .row.g-4 .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .row.g-4 .col-md-4,
+    .row.g-4 .col-md-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* Masquer les graph sur très petit écran */
+    @media (max-width: 480px) {
+        .row.g-4 .col-md-3 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+    }
+}
+
+/* ─── Impression étiquette QR ─────────────────────────────── */
+@media print {
+    /* Cacher tout, puis révéler uniquement la zone d'impression */
+    body * { visibility: hidden; }
+    #qr-print-zone, #qr-print-zone * { visibility: visible; }
+    #qr-print-zone {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+    .no-print { display: none !important; }
+}
